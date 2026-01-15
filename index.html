@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estacionamento Campos - Oficial</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Sistema de Gestão de Estacionamento</h1>
+            <div class="stats">
+                <div class="stat-item"><span>Vagas Disponíveis</span><strong id="vagas-disponiveis">50</strong></div>
+                <div class="stat-item"><span>Vagas Ocupadas</span><strong id="vagas-ocupadas">0</strong></div>
+                <div class="stat-item"><span>Faturamento Total</span><strong id="faturamento">R$ 0.00</strong></div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button onclick="showTab('entrada')" id="tab-entrada" class="active">🚨 Entrada</button>
+            <button onclick="showTab('saida')" id="tab-saida">📤 Saída</button>
+            <button onclick="showTab('relatorios')" id="tab-relatorios">📊 Relatórios</button>
+        </nav>
+
+        <section id="content-entrada" class="tab-content active">
+            <div class="card">
+                <h2>Novo Cadastro de Veículo</h2>
+                <form id="form-entrada">
+                    <div class="form-group full-width">
+                        <label>Nome do Condutor</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>WhatsApp (DDD + Número)</label>
+                            <input type="text" id="whatsapp" required placeholder="Digite seu WhatsApp">
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de Veículo</label>
+                            <select id="tipo">
+                                <option value="Moto">Moto (R$ 1.50)</option>
+                                <option value="Carro">Carro (R$ 2.00)</option>
+                                <option value="Carro Grande">Carro Grande (R$ 3.00)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cor do Veículo</label>
+                            <input type="text" id="cor" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Modelo do Veículo</label>
+                            <input type="text" id="modelo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora da Entrada</label>
+                            <input type="time" id="hora-entrada" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Placa do Veículo</label>
+                        <input type="text" id="placa" required>
+                    </div>
+                    <button type="submit" class="btn-confirmar">Confirmar Entrada</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="content-saida" class="tab-content">
+            <div class="card">
+                <h2>Saída e Pagamento</h2>
+                <div id="lista-veiculos-saida"></div>
+            </div>
+        </section>
+
+        <section id="content-relatorios" class="tab-content">
+            <div class="card">
+                <h2>📊 Relatório de Movimentação</h2>
+                <div class="table-container">
+                    <table id="tabela-historico">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Placa</th>
+                                <th>Entrada</th>
+                                <th>Saída</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

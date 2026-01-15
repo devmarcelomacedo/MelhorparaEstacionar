@@ -1,0 +1,47 @@
+:root {
+    --bg-color: #0f111a;
+    --card-bg: #1a1c26;
+    --input-bg: #252836;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent: #e91e63;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0; padding: 20px;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+header h1 { font-size: 1.8rem; margin-bottom: 30px; }
+
+.stats { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
+.stat-item { background: var(--card-bg); padding: 15px; border-radius: 8px; flex: 1; border: 1px solid #333; min-width: 150px; }
+.stat-item span { display: block; color: var(--text-secondary); font-size: 0.9rem; }
+.stat-item strong { font-size: 1.5rem; color: var(--accent); }
+
+.tabs { border-bottom: 1px solid #333; margin-bottom: 30px; display: flex; }
+.tabs button { background: none; border: none; color: var(--text-secondary); padding: 10px 20px; cursor: pointer; font-size: 1rem; }
+.tabs button.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.card { background: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid #333; }
+.form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+.form-group { flex: 1; display: flex; flex-direction: column; }
+.full-width { margin-bottom: 15px; }
+
+label { font-size: 0.85rem; margin-bottom: 8px; color: var(--text-secondary); }
+input, select { background: var(--input-bg); border: 1px solid #333; padding: 12px; color: white; border-radius: 5px; }
+
+.btn-confirmar { background: var(--accent); color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; width: 100%; }
+
+.veiculo-item { border-bottom: 1px solid #333; padding: 15px 0; display: flex; justify-content: space-between; align-items: center; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #333; }
+
+@media (max-width: 600px) { .form-row { flex-direction: column; } }
